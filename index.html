@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#155eef"><title>BS Editor</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial;background:#f4f7fc;color:#17243a}header{background:white;padding:16px 5%;border-bottom:1px solid #ddd;position:sticky;top:0}.brand{font-size:24px;font-weight:900;color:#102a56}.brand span{color:#155eef}.hero{padding:42px 5%;background:linear-gradient(120deg,#102a56,#155eef);color:white}.hero h1{font-size:clamp(32px,5vw,50px);margin:8px 0}.hero p{max-width:650px;color:#e0eaff}.search{width:min(100%,550px);padding:14px;border:0;border-radius:10px;font-size:16px}main{max-width:1150px;margin:25px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tool{background:white;border:1px solid #dfe6f0;border-radius:14px;padding:16px;text-align:left;min-height:120px;cursor:pointer}.tool:hover{border-color:#155eef}.tool b{display:block;margin:8px 0}.tool small,.muted{color:#66758c}.ico{font-size:23px}.work{display:none;background:white;border:1px solid #dfe6f0;border-radius:15px;padding:18px;margin:22px 0}.work.on{display:block}.panel{display:none}.panel.on{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd6e5;border-radius:9px;font:inherit}input[type=checkbox]{width:auto}button.primary{background:#155eef;color:white;border:0;padding:12px 17px;border-radius:9px;margin-top:14px;font-weight:700;cursor:pointer}.close{float:right;padding:8px;border:0;border-radius:8px}.note{background:#eef5ff;padding:12px;border-radius:9px;color:#38547d;font-size:13px}.status{white-space:pre-wrap;color:#16703b;margin-top:12px}#editor{min-height:240px;border:1px solid #ccd6e5;border-radius:9px;padding:14px}.toolbar button{padding:7px;margin:4px}footer{text-align:center;padding:25px;color:#66758c}@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){.grid{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.tool{padding:12px}header{padding:13px 16px}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial;background:#f4f7fc;color:#17243a}header{background:white;padding:16px 5%;border-bottom:1px solid #ddd;position:sticky;top:0}.brand{font-size:24px;font-weight:900;color:#102a56}.brand span{color:#155eef}.hero{padding:42px 5%;background:linear-gradient(120deg,#102a56,#155eef);color:white}.hero h1{font-size:clamp(32px,5vw,50px);margin:8px 0}.hero p{max-width:650px;color:#e0eaff}.search{width:min(100%,550px);padding:14px;border:0;border-radius:10px;font-size:16px}main{max-width:1150px;margin:25px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tool{background:white;border:1px solid #dfe6f0;border-radius:14px;padding:16px;text-align:left;min-height:120px;cursor:pointer}.tool:hover{border-color:#155eef}.service-link{display:block;text-decoration:none;color:inherit}.section-title{margin-top:34px}.service-grid .tool{min-height:112px}.tool b{display:block;margin:8px 0}.tool small,.muted{color:#66758c}.ico{font-size:23px}.work{display:none;background:white;border:1px solid #dfe6f0;border-radius:15px;padding:18px;margin:22px 0}.work.on{display:block}.panel{display:none}.panel.on{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd6e5;border-radius:9px;font:inherit}input[type=checkbox]{width:auto}button.primary{background:#155eef;color:white;border:0;padding:12px 17px;border-radius:9px;margin-top:14px;font-weight:700;cursor:pointer}.close{float:right;padding:8px;border:0;border-radius:8px}.note{background:#eef5ff;padding:12px;border-radius:9px;color:#38547d;font-size:13px}.status{white-space:pre-wrap;color:#16703b;margin-top:12px}#editor{min-height:240px;border:1px solid #ccd6e5;border-radius:9px;padding:14px}.toolbar button{padding:7px;margin:4px}footer{text-align:center;padding:25px;color:#66758c}@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){.grid{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.tool{padding:12px}header{padding:13px 16px}}
 </style></head><body>
 <header><div class="brand">BS <span>Editor</span></div></header>
-<section class="hero"><small>FREE ONLINE DOCUMENT STUDIO</small><h1>Everyday document tools.<br>In one place.</h1><p>PDF, image, OCR and printable document tools. Most file processing happens locally in your browser.</p><input id="search" class="search" placeholder="Search tools…"></section>
-<main><h2>All tools</h2><p class="muted">Choose a tool to open it.</p><div class="grid" id="grid">
+<section class="hero"><small>ALL-IN-ONE ONLINE SERVICE HUB</small><h1>Useful services.<br>All in one place.</h1><p>Photo tools, PDF tools, document writing and links to official government services.</p><input id="search" class="search" placeholder="Search tools…"></section>
+<main>
+<h2>Photo & Image Services</h2><p class="muted">Edit, resize and prepare your photos.</p><div class="grid" id="grid">
 <button class="tool" data-t="merge"><span class="ico">📚</span><b>Merge PDF</b><small>Combine PDFs</small></button>
 <button class="tool" data-t="split"><span class="ico">✂️</span><b>Split / Extract PDF</b><small>Save selected pages</small></button>
 <button class="tool" data-t="rotate"><span class="ico">🔄</span><b>Rotate PDF</b><small>Rotate all pages</small></button>
@@ -19,7 +20,20 @@
 <button class="tool" data-t="id"><span class="ico">💳</span><b>Sample ID Card Maker</b><small>Printable personal card</small></button>
 <button class="tool" data-t="ocr"><span class="ico">🔎</span><b>Image OCR</b><small>Extract text from images</small></button>
 <button class="tool" data-t="doc"><span class="ico">📝</span><b>Document Editor</b><small>Write and format</small></button>
-<button class="tool" data-t="ai-photo"><span class="ico">✨</span><b>AI Photo Enhancer</b><small>AI upscale + 4K / 8K / 14K export</small></button>
+
+<button class="tool" data-t="photo-upscale"><span class="ico">✨</span><b>Photo Upscaler</b><small>Enlarge and improve image export</small></button>
+<button class="tool" data-t="comment"><span class="ico">💬</span><b>Comment Editor</b><small>Write, edit and copy comments</small></button>
+<button class="tool" data-t="application"><span class="ico">📝</span><b>Application Writer</b><small>Draft letters and applications</small></button>
+</div>
+<h2 class="section-title">Official Government & Identity Services</h2><p class="muted">Open official websites directly. BS Editor does not collect Aadhaar numbers, OTPs, passwords or government login details.</p><div class="grid service-grid">
+<a class="tool service-link" href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener"><span class="ico">🪪</span><b>My Aadhaar</b><small>Official UIDAI portal</small></a>
+<a class="tool service-link" href="https://uidai.gov.in/" target="_blank" rel="noopener"><span class="ico">🏛️</span><b>UIDAI Website</b><small>Aadhaar information and help</small></a>
+<a class="tool service-link" href="https://www.digilocker.gov.in/" target="_blank" rel="noopener"><span class="ico">📁</span><b>DigiLocker</b><small>Digital documents</small></a>
+<a class="tool service-link" href="https://web.umang.gov.in/" target="_blank" rel="noopener"><span class="ico">🇮🇳</span><b>UMANG</b><small>Government services app portal</small></a>
+<a class="tool service-link" href="https://www.india.gov.in/" target="_blank" rel="noopener"><span class="ico">🌐</span><b>National Portal of India</b><small>Government information and services</small></a>
+<a class="tool service-link" href="https://www.passportindia.gov.in/" target="_blank" rel="noopener"><span class="ico">🛂</span><b>Passport Seva</b><small>Official passport services</small></a>
+<a class="tool service-link" href="https://www.incometax.gov.in/" target="_blank" rel="noopener"><span class="ico">📄</span><b>Income Tax e-Filing</b><small>Official income tax portal</small></a>
+<a class="tool service-link" href="https://voters.eci.gov.in/" target="_blank" rel="noopener"><span class="ico">🗳️</span><b>Voter Services</b><small>Election Commission portal</small></a>
 </div>
 <section class="work" id="work"><button class="close" id="close">Close ✕</button><h2 id="heading">Tool</h2>
 <div class="panel" id="p-merge"><label>Choose at least two PDF files</label><input id="mf" type="file" accept="application/pdf" multiple><button class="primary" id="mb">Merge and download</button></div>
@@ -37,39 +51,35 @@
 <div class="panel" id="p-ocr"><div class="note">OCR loads its engine and language data from the internet on first use.</div><label>Image</label><input id="of" type="file" accept="image/*"><label>Language</label><select id="ol"><option value="eng">English</option><option value="hin">Hindi</option><option value="ori">Odia</option></select><button class="primary" id="ob">Recognise text</button><textarea id="ot" rows="8" placeholder="Recognised text"></textarea></div>
 <div class="panel" id="p-doc"><label>Document title</label><input id="dt" value="My Document"><div><button data-cmd="bold">Bold</button><button data-cmd="italic">Italic</button><button data-cmd="underline">Underline</button><button data-cmd="insertUnorderedList">Bullets</button></div><div id="editor" contenteditable="true"><h2>My Document</h2><p>Start writing here…</p></div><button class="primary" id="dp">Print / Save as PDF</button></div>
 
-<div class="panel" id="p-ai-photo">
-  <div class="note"><b>Hybrid AI mode:</b> the website sends your selected image to your configured BS Editor backend. The backend can use Real-ESRGAN first and Clipdrop when configured. If AI is unavailable, use the local browser enhancer below. Avoid uploading private or sensitive photos to a service you do not trust.</div>
-  <label>Photo to enhance</label><input id="aiFile" type="file" accept="image/jpeg,image/png,image/webp">
-  <div class="row">
-    <div><label>AI output size</label><select id="aiSize"><option value="3840">4K (long edge 3,840 px)</option><option value="7680">8K (long edge 7,680 px)</option><option value="14000">14K (long edge 14,000 px)</option></select></div>
-    <div><label>AI processing mode</label><select id="aiMode"><option value="hybrid">Hybrid (Real-ESRGAN, then Clipdrop)</option><option value="open">Open-source Real-ESRGAN only</option><option value="clipdrop">Clipdrop API only</option></select></div>
-  </div>
-  <label>Backend address</label><input id="aiEndpoint" type="url" value="http://localhost:8000" placeholder="https://your-backend.example.com">
-  <button class="primary" id="aiRun">Enhance with AI</button>
-  <div class="note" style="margin-top:12px">If you have not deployed the backend yet, the button will explain what needs configuring. For a quick local test, start the backend on your computer and keep the address as http://localhost:8000.</div>
-  <hr style="border:0;border-top:1px solid #e2e8f0;margin:20px 0">
-  <h3>Browser fallback (no AI server needed)</h3>
-  <p class="muted">This uses high-quality image interpolation and basic adjustments. It does not reconstruct missing detail like an AI model.</p>
-  <div class="row">
-    <div><label>Brightness</label><input id="fbBright" type="range" min="50" max="150" value="100"></div>
-    <div><label>Contrast</label><input id="fbContrast" type="range" min="50" max="160" value="100"></div>
-  </div>
-  <div class="row">
-    <div><label>Saturation</label><input id="fbSat" type="range" min="0" max="180" value="100"></div>
-    <div><label>Export format</label><select id="fbFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
-  </div>
-  <button class="primary" id="fbRun">Create browser-enhanced image</button>
-  <p class="muted" id="aiStatus"></p>
+<div class="panel" id="p-photo-upscale">
+  <div class="note"><b>Photo upscaler:</b> this starter version resizes images in your browser with high-quality interpolation. It is not AI reconstruction. A real AI upscaler needs a separately deployed AI service.</div>
+  <label>Choose photo</label><input id="upFile" type="file" accept="image/jpeg,image/png,image/webp">
+  <div class="row"><div><label>Output longest edge</label><select id="upSize"><option value="1920">Full HD (1920 px)</option><option value="3840">4K (3840 px)</option><option value="7680">8K (7680 px)</option></select></div>
+  <div><label>Format</label><select id="upFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div></div>
+  <button class="primary" id="upRun">Resize and download</button>
+</div>
+<div class="panel" id="p-comment">
+  <label>Comment or caption</label><textarea id="commentText" rows="8" placeholder="Write your comment here…"></textarea>
+  <div class="row"><small class="muted" id="commentCount">0 characters</small><small class="muted">Text stays in this browser tab.</small></div>
+  <button class="primary" id="commentCopy">Copy comment</button>
+  <button class="primary" id="commentClear">Clear</button>
+</div>
+<div class="panel" id="p-application">
+  <label>Application / letter subject</label><input id="appSubject" placeholder="Example: Request for leave">
+  <label>Write your details</label><textarea id="appDetails" rows="6" placeholder="Add the facts you want included. Avoid passwords, OTPs or full identity numbers."></textarea>
+  <button class="primary" id="appMake">Create draft</button>
+  <label>Draft</label><textarea id="appOutput" rows="10" placeholder="Your draft will appear here."></textarea>
+  <button class="primary" id="appCopy">Copy draft</button>
 </div>
 
 <div class="status" id="status"></div></section>
-<h2 style="margin-top:30px">About BS Editor</h2><p class="muted">Browser-based tools. Most processing stays on your device. OCR downloads its engine and language data from a CDN. This is an expanded starter, not a complete EG-Docs clone.</p><p class="muted">High-fidelity PDF-to-Word/Excel, DOCX editing, AI background removal, signatures, cloud storage, accounts and admin tools require additional services or modules.</p></main><footer>© <span id="year"></span> BS Editor</footer>
+<h2 style="margin-top:30px">Using official services safely</h2><p class="muted">Government links open external official portals. BS Editor is not a government website and cannot issue Aadhaar, PAN, voter ID, passport or certificates. Never share OTPs, passwords or full Aadhaar details with unofficial websites or people.</p><h2 style="margin-top:30px">About BS Editor</h2><p class="muted">Browser-based tools. Most processing stays on your device. OCR downloads its engine and language data from a CDN. This is an expanded starter, not a complete EG-Docs clone.</p><p class="muted">High-fidelity PDF-to-Word/Excel, DOCX editing, AI background removal, signatures, cloud storage, accounts and admin tools require additional services or modules.</p></main><footer>© <span id="year"></span> BS Editor</footer>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const $=id=>document.getElementById(id),titles={merge:"Merge PDF",split:"Split PDF",rotate:"Rotate PDF",watermark:"Watermark PDF",numbers:"Page Numbers",compress:"Compress PDF",pdfjpg:"PDF to JPG",pdftext:"Add Text to PDF",imgpdf:"Image to PDF",resize:"Resize Image",passport:"Passport Photo Sheet",id:"Sample ID Card Maker",ocr:"Image OCR",doc:"Document Editor","ai-photo":"AI Photo Enhancer"};
+const $=id=>document.getElementById(id),titles={merge:"Merge PDF",split:"Split PDF",rotate:"Rotate PDF",watermark:"Watermark PDF",numbers:"Page Numbers",compress:"Compress PDF",pdfjpg:"PDF to JPG",pdftext:"Add Text to PDF",imgpdf:"Image to PDF",resize:"Resize Image",passport:"Passport Photo Sheet",id:"Sample ID Card Maker",ocr:"Image OCR",doc:"Document Editor","photo-upscale":"Photo Upscaler",comment:"Comment Editor",application:"Application Writer"};
 function say(t,e=false){$("status").textContent=t;$("status").style.color=e?"#b42318":"#16703b"}
 function open(t){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));$("p-"+t).classList.add("on");$("work").classList.add("on");$("heading").textContent=titles[t];say("");$("work").scrollIntoView({behavior:"smooth"})}
-document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>open(b.dataset.t));$("close").onclick=()=>$("work").classList.remove("on");$("year").textContent=new Date().getFullYear();
+document.querySelectorAll(".tool[data-t]").forEach(b=>b.onclick=()=>open(b.dataset.t));$("close").onclick=()=>$("work").classList.remove("on");$("year").textContent=new Date().getFullYear();
 $("search").oninput=e=>document.querySelectorAll(".tool").forEach(b=>b.hidden=!b.innerText.toLowerCase().includes(e.target.value.toLowerCase()));
 function save(blob,name){let u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 async function get(el){if(!el.files[0])throw Error("Choose a file first.");return new Uint8Array(await el.files[0].arrayBuffer())}
@@ -95,50 +105,26 @@ $("ob").onclick=()=>run(async()=>{let f=$("of").files[0];if(!f)throw Error("Choo
 document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);$("editor").focus()});
 $("dp").onclick=()=>{let w=window.open("","_blank");if(!w){say("Allow pop-ups to print.",true);return}w.document.write("<title>"+$("dt").value.replace(/[<>]/g,"")+"</title><style>body{font:16px Arial;max-width:800px;margin:40px auto;line-height:1.6}</style>"+$("editor").innerHTML);w.document.close();w.print()};
 
-// BS Editor hybrid AI photo enhancer
-function aiMessage(message, isError=false){
-  const el=$("aiStatus"); if(el){el.textContent=message;el.style.color=isError?"#b42318":"#16703b";}
-}
-$("aiRun").onclick=()=>run(async()=>{
-  const file=$("aiFile").files[0];
-  if(!file) throw Error("Choose a JPG, PNG or WebP image first.");
-  const endpoint=$("aiEndpoint").value.trim().replace(/\/+$/,"");
-  if(!/^https?:\/\//i.test(endpoint)) throw Error("Enter a valid backend URL, including https://.");
-  aiMessage("Uploading image to your BS Editor backend…");
-  const data=new FormData();
-  data.append("file",file);
-  data.append("target_long_edge",$("aiSize").value);
-  data.append("mode",$("aiMode").value);
-  const response=await fetch(endpoint+"/api/enhance",{method:"POST",body:data});
-  if(!response.ok){
-    let detail="AI service returned HTTP "+response.status;
-    try{const j=await response.json();detail=j.detail||detail;}catch(_){}
-    throw Error(detail);
-  }
-  const blob=await response.blob();
-  const ext=blob.type.includes("png")?"png":blob.type.includes("webp")?"webp":"jpg";
-  save(blob,"bs-editor-ai-enhanced-"+$("aiSize").value+"px."+ext);
-  aiMessage("AI enhancement finished. Your file was downloaded.");
-});
-$("fbRun").onclick=()=>run(async()=>{
-  const f=$("aiFile").files[0]; if(!f) throw Error("Choose a photo first.");
-  const im=new Image(),url=URL.createObjectURL(f);
+// Photo resize tool: interpolation only; not an AI restoration model.
+$("upRun").onclick=()=>run(async()=>{
+  const f=$("upFile").files[0]; if(!f)throw Error("Choose a photo first.");
+  const im=new Image(),u=URL.createObjectURL(f);
   try{
-    im.src=url; await im.decode();
-    const edge=+$("aiSize").value, ratio=im.naturalWidth/im.naturalHeight;
-    const w=ratio>=1?edge:Math.max(1,Math.round(edge*ratio));
-    const h=ratio>=1?Math.max(1,Math.round(edge/ratio)):edge;
-    if(w*h>120000000) throw Error("This output is too large for many browsers. Try 4K or use the AI backend.");
-    const c=document.createElement("canvas"); c.width=w;c.height=h;
-    const ctx=c.getContext("2d");
-    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-    ctx.filter=`brightness(${$("fbBright").value}%) contrast(${$("fbContrast").value}%) saturate(${$("fbSat").value}%)`;
-    ctx.drawImage(im,0,0,w,h);ctx.filter="none";
-    const type=$("fbFormat").value;
-    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Your browser could not export this image. Try a smaller size.")),type,.94));
-    save(blob,"bs-editor-browser-enhanced-"+edge+"px."+(type==="image/png"?"png":type==="image/webp"?"webp":"jpg"));
-    aiMessage("Browser enhancement finished. This is interpolation, not AI detail reconstruction.");
-  } finally {URL.revokeObjectURL(url);}
+    im.src=u; await im.decode();
+    const edge=+$("upSize").value,scale=edge/Math.max(im.naturalWidth,im.naturalHeight);
+    const w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
+    if(w*h>50000000)throw Error("This image is too large for this browser. Choose a smaller output size.");
+    const c=document.createElement("canvas");c.width=w;c.height=h;
+    const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(im,0,0,w,h);
+    const type=$("upFormat").value;
+    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Could not export image.")),type,.93));
+    save(blob,"bs-editor-upscaled-"+edge+"px."+(type==="image/png"?"png":type==="image/webp"?"webp":"jpg"));
+  } finally {URL.revokeObjectURL(u);}
 });
+$("commentText").oninput=()=>$("commentCount").textContent=$("commentText").value.length+" characters";
+$("commentCopy").onclick=async()=>{if(!$("commentText").value.trim())return say("Write a comment first.",true);try{await navigator.clipboard.writeText($("commentText").value);say("Comment copied.")}catch(e){say("Copy was blocked by the browser. Select and copy the text manually.",true)}};
+$("commentClear").onclick=()=>{$("commentText").value="";$("commentCount").textContent="0 characters";say("Comment cleared.")};
+$("appMake").onclick=()=>{const subject=$("appSubject").value.trim(),details=$("appDetails").value.trim();if(!subject||!details)return say("Enter a subject and the details for your draft.",true);$("appOutput").value="To,\nThe Concerned Officer,\n\nSubject: "+subject+"\n\nRespected Sir/Madam,\n\n"+details+"\n\nKindly consider my request.\n\nThank you.\n\nYours faithfully,\n[Your Name]\n[Date]";say("Draft created. Review all details before using it.")};
+$("appCopy").onclick=async()=>{if(!$("appOutput").value.trim())return say("Create a draft first.",true);try{await navigator.clipboard.writeText($("appOutput").value);say("Draft copied.")}catch(e){say("Copy was blocked. Select and copy the draft manually.",true)}};
 
 </script></body></html>
