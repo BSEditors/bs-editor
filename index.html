@@ -19,6 +19,7 @@
 <button class="tool" data-t="id"><span class="ico">💳</span><b>Sample ID Card Maker</b><small>Printable personal card</small></button>
 <button class="tool" data-t="ocr"><span class="ico">🔎</span><b>Image OCR</b><small>Extract text from images</small></button>
 <button class="tool" data-t="doc"><span class="ico">📝</span><b>Document Editor</b><small>Write and format</small></button>
+<button class="tool" data-t="ai-photo"><span class="ico">✨</span><b>AI Photo Enhancer</b><small>AI upscale + 4K / 8K / 14K export</small></button>
 </div>
 <section class="work" id="work"><button class="close" id="close">Close ✕</button><h2 id="heading">Tool</h2>
 <div class="panel" id="p-merge"><label>Choose at least two PDF files</label><input id="mf" type="file" accept="application/pdf" multiple><button class="primary" id="mb">Merge and download</button></div>
@@ -35,11 +36,37 @@
 <div class="panel" id="p-id"><div class="note">For personal/sample cards only. Do not imitate government IDs, official seals or credentials.</div><label>Photo (optional)</label><input id="idf" type="file" accept="image/*"><div class="row"><div><label>Card title</label><input id="idt" value="IDENTITY CARD"></div><div><label>Name</label><input id="idn" value="Your Name"></div></div><div class="row"><div><label>ID number</label><input id="idno" value="BS-0001"></div><div><label>Organisation</label><input id="ido" value="Your Organisation"></div></div><label>Other details</label><textarea id="idd" rows="3"></textarea><button class="primary" id="idb">Create printable card</button></div>
 <div class="panel" id="p-ocr"><div class="note">OCR loads its engine and language data from the internet on first use.</div><label>Image</label><input id="of" type="file" accept="image/*"><label>Language</label><select id="ol"><option value="eng">English</option><option value="hin">Hindi</option><option value="ori">Odia</option></select><button class="primary" id="ob">Recognise text</button><textarea id="ot" rows="8" placeholder="Recognised text"></textarea></div>
 <div class="panel" id="p-doc"><label>Document title</label><input id="dt" value="My Document"><div><button data-cmd="bold">Bold</button><button data-cmd="italic">Italic</button><button data-cmd="underline">Underline</button><button data-cmd="insertUnorderedList">Bullets</button></div><div id="editor" contenteditable="true"><h2>My Document</h2><p>Start writing here…</p></div><button class="primary" id="dp">Print / Save as PDF</button></div>
+
+<div class="panel" id="p-ai-photo">
+  <div class="note"><b>Hybrid AI mode:</b> the website sends your selected image to your configured BS Editor backend. The backend can use Real-ESRGAN first and Clipdrop when configured. If AI is unavailable, use the local browser enhancer below. Avoid uploading private or sensitive photos to a service you do not trust.</div>
+  <label>Photo to enhance</label><input id="aiFile" type="file" accept="image/jpeg,image/png,image/webp">
+  <div class="row">
+    <div><label>AI output size</label><select id="aiSize"><option value="3840">4K (long edge 3,840 px)</option><option value="7680">8K (long edge 7,680 px)</option><option value="14000">14K (long edge 14,000 px)</option></select></div>
+    <div><label>AI processing mode</label><select id="aiMode"><option value="hybrid">Hybrid (Real-ESRGAN, then Clipdrop)</option><option value="open">Open-source Real-ESRGAN only</option><option value="clipdrop">Clipdrop API only</option></select></div>
+  </div>
+  <label>Backend address</label><input id="aiEndpoint" type="url" value="http://localhost:8000" placeholder="https://your-backend.example.com">
+  <button class="primary" id="aiRun">Enhance with AI</button>
+  <div class="note" style="margin-top:12px">If you have not deployed the backend yet, the button will explain what needs configuring. For a quick local test, start the backend on your computer and keep the address as http://localhost:8000.</div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:20px 0">
+  <h3>Browser fallback (no AI server needed)</h3>
+  <p class="muted">This uses high-quality image interpolation and basic adjustments. It does not reconstruct missing detail like an AI model.</p>
+  <div class="row">
+    <div><label>Brightness</label><input id="fbBright" type="range" min="50" max="150" value="100"></div>
+    <div><label>Contrast</label><input id="fbContrast" type="range" min="50" max="160" value="100"></div>
+  </div>
+  <div class="row">
+    <div><label>Saturation</label><input id="fbSat" type="range" min="0" max="180" value="100"></div>
+    <div><label>Export format</label><select id="fbFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+  </div>
+  <button class="primary" id="fbRun">Create browser-enhanced image</button>
+  <p class="muted" id="aiStatus"></p>
+</div>
+
 <div class="status" id="status"></div></section>
 <h2 style="margin-top:30px">About BS Editor</h2><p class="muted">Browser-based tools. Most processing stays on your device. OCR downloads its engine and language data from a CDN. This is an expanded starter, not a complete EG-Docs clone.</p><p class="muted">High-fidelity PDF-to-Word/Excel, DOCX editing, AI background removal, signatures, cloud storage, accounts and admin tools require additional services or modules.</p></main><footer>© <span id="year"></span> BS Editor</footer>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const $=id=>document.getElementById(id),titles={merge:"Merge PDF",split:"Split PDF",rotate:"Rotate PDF",watermark:"Watermark PDF",numbers:"Page Numbers",compress:"Compress PDF",pdfjpg:"PDF to JPG",pdftext:"Add Text to PDF",imgpdf:"Image to PDF",resize:"Resize Image",passport:"Passport Photo Sheet",id:"Sample ID Card Maker",ocr:"Image OCR",doc:"Document Editor"};
+const $=id=>document.getElementById(id),titles={merge:"Merge PDF",split:"Split PDF",rotate:"Rotate PDF",watermark:"Watermark PDF",numbers:"Page Numbers",compress:"Compress PDF",pdfjpg:"PDF to JPG",pdftext:"Add Text to PDF",imgpdf:"Image to PDF",resize:"Resize Image",passport:"Passport Photo Sheet",id:"Sample ID Card Maker",ocr:"Image OCR",doc:"Document Editor","ai-photo":"AI Photo Enhancer"};
 function say(t,e=false){$("status").textContent=t;$("status").style.color=e?"#b42318":"#16703b"}
 function open(t){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));$("p-"+t).classList.add("on");$("work").classList.add("on");$("heading").textContent=titles[t];say("");$("work").scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>open(b.dataset.t));$("close").onclick=()=>$("work").classList.remove("on");$("year").textContent=new Date().getFullYear();
@@ -67,4 +94,51 @@ $("idb").onclick=()=>run(async()=>{let c=document.createElement("canvas");c.widt
 $("ob").onclick=()=>run(async()=>{let f=$("of").files[0];if(!f)throw Error("Choose an image.");if(!window.Tesseract)await new Promise((ok,no)=>{let s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>no(Error("OCR library could not load; check internet."));document.head.appendChild(s)});let worker=await Tesseract.createWorker($("ol").value),r=await worker.recognize(f);$("ot").value=r.data.text;await worker.terminate()});
 document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);$("editor").focus()});
 $("dp").onclick=()=>{let w=window.open("","_blank");if(!w){say("Allow pop-ups to print.",true);return}w.document.write("<title>"+$("dt").value.replace(/[<>]/g,"")+"</title><style>body{font:16px Arial;max-width:800px;margin:40px auto;line-height:1.6}</style>"+$("editor").innerHTML);w.document.close();w.print()};
+
+// BS Editor hybrid AI photo enhancer
+function aiMessage(message, isError=false){
+  const el=$("aiStatus"); if(el){el.textContent=message;el.style.color=isError?"#b42318":"#16703b";}
+}
+$("aiRun").onclick=()=>run(async()=>{
+  const file=$("aiFile").files[0];
+  if(!file) throw Error("Choose a JPG, PNG or WebP image first.");
+  const endpoint=$("aiEndpoint").value.trim().replace(/\/+$/,"");
+  if(!/^https?:\/\//i.test(endpoint)) throw Error("Enter a valid backend URL, including https://.");
+  aiMessage("Uploading image to your BS Editor backend…");
+  const data=new FormData();
+  data.append("file",file);
+  data.append("target_long_edge",$("aiSize").value);
+  data.append("mode",$("aiMode").value);
+  const response=await fetch(endpoint+"/api/enhance",{method:"POST",body:data});
+  if(!response.ok){
+    let detail="AI service returned HTTP "+response.status;
+    try{const j=await response.json();detail=j.detail||detail;}catch(_){}
+    throw Error(detail);
+  }
+  const blob=await response.blob();
+  const ext=blob.type.includes("png")?"png":blob.type.includes("webp")?"webp":"jpg";
+  save(blob,"bs-editor-ai-enhanced-"+$("aiSize").value+"px."+ext);
+  aiMessage("AI enhancement finished. Your file was downloaded.");
+});
+$("fbRun").onclick=()=>run(async()=>{
+  const f=$("aiFile").files[0]; if(!f) throw Error("Choose a photo first.");
+  const im=new Image(),url=URL.createObjectURL(f);
+  try{
+    im.src=url; await im.decode();
+    const edge=+$("aiSize").value, ratio=im.naturalWidth/im.naturalHeight;
+    const w=ratio>=1?edge:Math.max(1,Math.round(edge*ratio));
+    const h=ratio>=1?Math.max(1,Math.round(edge/ratio)):edge;
+    if(w*h>120000000) throw Error("This output is too large for many browsers. Try 4K or use the AI backend.");
+    const c=document.createElement("canvas"); c.width=w;c.height=h;
+    const ctx=c.getContext("2d");
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+    ctx.filter=`brightness(${$("fbBright").value}%) contrast(${$("fbContrast").value}%) saturate(${$("fbSat").value}%)`;
+    ctx.drawImage(im,0,0,w,h);ctx.filter="none";
+    const type=$("fbFormat").value;
+    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Your browser could not export this image. Try a smaller size.")),type,.94));
+    save(blob,"bs-editor-browser-enhanced-"+edge+"px."+(type==="image/png"?"png":type==="image/webp"?"webp":"jpg"));
+    aiMessage("Browser enhancement finished. This is interpolation, not AI detail reconstruction.");
+  } finally {URL.revokeObjectURL(url);}
+});
+
 </script></body></html>
